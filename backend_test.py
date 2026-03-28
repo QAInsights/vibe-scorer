@@ -74,13 +74,13 @@ class VibeMeterAPITester:
         return False
 
     def test_analyze_endpoint_cached(self):
-        """Test GET /api/analyze with cached repo (karpathy/nanoGPT)"""
+        """Test GET /api/analyze with cached repo (sagaraggarwal86/JAAR-jmeter-plugin)"""
         success, response = self.run_test(
             "Analyze endpoint (cached repo)",
             "GET",
             "analyze",
             200,
-            params={"repo_url": "https://github.com/karpathy/nanoGPT"},
+            params={"repo_url": "https://github.com/sagaraggarwal86/JAAR-jmeter-plugin"},
             timeout=90
         )
         
@@ -92,11 +92,17 @@ class VibeMeterAPITester:
                 print(f"✅ Analysis complete - Score: {response['total_score']}, Band: {response['band']}")
                 print(f"✅ Signals analyzed: {len(response.get('signals', []))}")
                 
-                # Verify expected score for karpathy/nanoGPT (should be around 23)
-                if 20 <= response['total_score'] <= 30:
-                    print(f"✅ Score in expected range for nanoGPT: {response['total_score']}")
+                # Verify expected score for sagaraggarwal86/JAAR-jmeter-plugin (should be 60)
+                if response['total_score'] == 60:
+                    print(f"✅ Score matches expected value: {response['total_score']}")
                 else:
-                    print(f"⚠️  Score outside expected range: {response['total_score']} (expected ~23)")
+                    print(f"⚠️  Score doesn't match expected: {response['total_score']} (expected 60)")
+                
+                # Verify expected band for score 60 (should be 'Moderately Vibe Coded')
+                if response['band'] == 'Moderately Vibe Coded':
+                    print(f"✅ Band matches expected: {response['band']}")
+                else:
+                    print(f"⚠️  Band doesn't match expected: {response['band']} (expected 'Moderately Vibe Coded')")
                 
                 return True
             else:
