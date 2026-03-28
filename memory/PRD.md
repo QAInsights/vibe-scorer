@@ -55,3 +55,18 @@ Build a full-stack web app that analyzes public GitHub repos and produces a "Vib
 - Dark/light theme toggle
 - Score calibration refinements
 - Batch analysis mode
+
+## Signal Calibration Update (Feb 2026)
+### Problem
+User reported `sagaraggarwal86/JAAR-jmeter-plugin` (known vibe-coded repo) scored only 33/100 "Slightly Vibe Coded".
+
+### Root Causes & Fixes
+1. **Emoji regex** - Missing Unicode range \U2300-\U23FF (⏱️ etc). Fixed.
+2. **README sections** - Required exact "Usage"; now accepts synonyms ("Quick Start", "Getting Started"). Lowered from 5/5 to 4/5 threshold. Added markdown table density + verbose README checks.
+3. **Commit patterns** - First-commit detail was skipped when 100 commits returned. Now always samples 3 commits (oldest, middle, recent). Added "Add files via upload" detection + burst cluster analysis (>30% of diffs under 2 min).
+4. **Commit messages** - Added bot/automated commit detection (Dependabot bumps, merge commits). Added generic message pattern matching. Lowered diversity thresholds.
+5. **Test coverage** - Added placeholder test detection (tiny files <200-500 bytes).
+6. **AI phrases** - Expanded from 7 to 24 phrases, lowered match threshold from 3 to 2.
+
+### Result
+Score improved: 33 → 60/100 "Moderately Vibe Coded". All tests passing 100%.
