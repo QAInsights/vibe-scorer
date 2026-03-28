@@ -1,0 +1,107 @@
+{
+  "theme": "dark",
+  "archetype": "Archetype 7: Electric & Neon (Developer Tool Variant)",
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "surface": "#121212",
+      "surface_elevated": "#1A1A1A"
+    },
+    "primary": {
+      "DEFAULT": "#FF6B00",
+      "hover": "#FF8533",
+      "foreground": "#000000"
+    },
+    "text": {
+      "primary": "#F4F4F5",
+      "secondary": "#A1A1AA",
+      "tertiary": "#71717A"
+    },
+    "border": "#27272A",
+    "score_bands": {
+      "0_20": "#059669",
+      "21_40": "#00E5FF",
+      "41_60": "#F59E0B",
+      "61_80": "#F97316",
+      "81_100": "#EF4444"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl sm:text-5xl tracking-tight font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-[#A1A1AA]",
+      "data": "font-mono tracking-tight"
+    }
+  },
+  "layout_and_spacing": {
+    "strategy": "The 'Control Room' Grid (For Dashboards/Analytics)",
+    "container": "max-w-7xl mx-auto px-6 py-12",
+    "card_padding": "p-6 sm:p-8",
+    "gap": "gap-6",
+    "border_radius": "rounded-none",
+    "surface_strategy": "Grid Borders (The Technical Look). Visible skeletal layout with 1px border-white/10. No soft shadows, rely on borders and high contrast. Dense padding to maximize data visibility."
+  },
+  "components": {
+    "gauge_score": {
+      "description": "Animated SVG-based radial gauge chart. The stroke color dynamically matches the score band. The center displays the score in large JetBrains Mono text. Must animate from 0 to value over 1.5s.",
+      "data_testid": "vibe-score-gauge"
+    },
+    "badges": {
+      "description": "Used for AI IDE Tools and AI SDKs. font-mono text-xs uppercase tracking-widest px-3 py-1.5 border border-white/10 bg-white/5 text-white/80. Hover: bg-white/10 border-orange-500/50 transition-colors."
+    },
+    "signal_cards": {
+      "description": "11 Dense data cards for the signals breakdown. Use CSS Grid. Each card should feature a title, a sub-score (font-mono), and a mini horizontal progress bar whose color matches the specific score. Use border-white/10 to define the cards without relying on background color differences."
+    },
+    "input_cta": {
+      "description": "Large URL input with seamless 'Analyze' button. Input: bg-[#121212] border border-white/10 focus:border-[#FF6B00]. Button: bg-[#FF6B00] text-black font-bold uppercase tracking-wider px-8 hover:bg-[#FF8533].",
+      "data_testid": "analyze-button"
+    },
+    "repo_summary_card": {
+      "description": "Card containing the GitHub repository name, avatar image, stars count, forks count, primary language, and creation/update dates. Align elements optically."
+    },
+    "realtime_progress": {
+      "description": "A terminal-like streaming text effect or a linear progress bar pulsing with electric orange (#FF6B00) while the unauthenticated GitHub REST API v3 is being fetched.",
+      "data_testid": "analysis-progress"
+    },
+    "example_links": {
+      "description": "3 pre-selected 'Try an example' links below the input field. Small, monospace text with an underline on hover.",
+      "data_testid": "example-repo-link"
+    },
+    "disclaimer": {
+      "description": "Footer section with a clear warning that this is an estimation of AI assistance. Use text-sm text-[#A1A1AA]."
+    }
+  },
+  "motion_and_interactions": {
+    "hover": "Subtle border color shifts (border-white/10 to border-white/30 or border-[#FF6B00]/50). No floaty soft shadows.",
+    "loading": "Terminal cursor blink effect for loading states or pulse animation on the electric orange elements."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/3612932/pexels-photo-3612932.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Futuristic abstract design with a dark geometric hexagonal pattern",
+        "category": "background_texture_optional"
+      }
+    ],
+    "icons": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "Install required fonts from Google Fonts: IBM Plex Sans and JetBrains Mono.",
+    "Use Tailwind CSS for all styling. Configure the colors from this JSON in your tailwind.config.js.",
+    "Implement the animated gauge using an SVG with a `<circle>` element manipulating `stroke-dasharray` and `stroke-dashoffset` in React.",
+    "Ensure all interactive elements have `data-testid` attributes.",
+    "The 11 signals should be mapped into a bento grid or list. Use CSS Grid `grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4`.",
+    "Do NOT use soft shadows (e.g., shadow-lg). Use sharp borders (`border border-white/10`) to define surfaces.",
+    "Fetch data using standard fetch against `https://api.github.com/repos/{owner}/{repo}` without authentication.",
+    "No HTML native interactive elements like generic `<select>`. Build custom UI or use Shadcn.",
+    "Follow 'Control Room Grid' spacing: dense, functional, strictly utilizing borders."
+  ]
+}
